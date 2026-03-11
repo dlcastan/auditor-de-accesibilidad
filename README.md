@@ -33,13 +33,13 @@ Dado una URL o captura de pantalla de una interfaz, el skill:
 
 ### Opción 1 — Instalar el `.skill` directamente
 
-1. Descargá el archivo [`accesibilidad-wcag.skill`](./accesibilidad-wcag.skill)
+1. Descargá el archivo [`accesibilidad-wcag.skill`](https://github.com/dlcastan/auditor-de-accesibilidad/blob/main/auditor-de-accesibilidad.skill)
 2. Abrí **Claude Desktop** en modo **Cowork**
 3. Hacé clic en **"Copy to your skills"** o arrastrá el archivo a la sección de skills
 
 ### Opción 2 — Copiar el SKILL.md manualmente
 
-1. Copiá el contenido de [`accesibilidad-wcag/SKILL.md`](./accesibilidad-wcag/SKILL.md)
+1. Copiá el contenido de [`accesibilidad-wcag/SKILL.md`](https://github.com/dlcastan/auditor-de-accesibilidad/blob/main/auditor-de-accesibilidad.skill)
 2. Creá una carpeta `accesibilidad-wcag/` dentro de tu directorio de skills
 3. Pegá el contenido en un archivo `SKILL.md`
 
