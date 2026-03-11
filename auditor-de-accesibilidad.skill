@@ -1,0 +1,178 @@
+---
+name: auditor-de-accesibilidad
+description: >
+  Auditoría de accesibilidad visual de interfaces digitales según WCAG 2.2 AA. Usar este skill
+  siempre que el usuario comparta una captura de pantalla (screenshot/print) o una URL para
+  revisar accesibilidad, usabilidad visual, contraste, legibilidad o cumplimiento de estándares.
+  También activar cuando el usuario mencione: "revisá la accesibilidad", "chequeá el contraste",
+  "cómo está el diseño para accesibilidad", "qué problemas de accesibilidad tiene", "audit de
+  accesibilidad", "WCAG", "cumple con accesibilidad?", o cualquier variación similar.
+  El skill produce un reporte visual claro con ✅ OK / ⚠️ Advertencia / ❌ Crítico,
+  con sugerencias de fix para cada problema encontrado.
+---
+
+# Auditoría de Accesibilidad Visual — WCAG 2.2 AA
+
+## Objetivo
+Analizar una interfaz digital (screenshot o URL) desde la perspectiva de un diseñador/UX y
+emitir un reporte estructurado de accesibilidad basado en WCAG 2.2 Nivel AA. El enfoque es
+**visual y de experiencia de usuario**: no código, sino lo que el usuario ve y experimenta.
+
+---
+
+## Flujo de trabajo
+
+### 1. Recibir el input
+
+**Si es una URL:**
+- Usar la herramienta de navegador para abrir la URL
+- Tomar un screenshot de la página completa (desktop y mobile si es posible)
+- Continuar el análisis con esa captura
+
+**Si es un screenshot:**
+- Usar la imagen directamente para el análisis
+
+**Si hay varios estados o pantallas:** analizarlas por separado, con un reporte por cada una.
+
+### 2. Analizar visualmente
+
+Revisar la interfaz contra las categorías de la checklist (ver sección siguiente).
+Ser observador y minucioso: buscar problemas reales, no solo los obvios.
+
+### 3. Emitir el reporte
+
+Usar exactamente el formato de reporte definido más abajo.
+
+---
+
+## Checklist WCAG 2.2 AA — Perspectiva Diseño/UX
+
+### 🎨 Contraste de Color
+- **Texto normal** (< 18pt / < 14pt bold): ratio mínimo **4.5:1** (WCAG 1.4.3)
+- **Texto grande** (≥ 18pt / ≥ 14pt bold): ratio mínimo **3:1** (WCAG 1.4.3)
+- **Componentes UI e íconos** (bordes de inputs, íconos informativos): ratio mínimo **3:1** (WCAG 1.4.11)
+- Verificar especialmente: texto sobre fondos con gradiente, placeholder text, texto sobre imágenes
+
+### 📝 Tipografía y Legibilidad
+- Tamaño mínimo de texto de cuerpo: **16px recomendado** (14px mínimo aceptable)
+- El interlineado debe ser al menos **1.5x** el tamaño de fuente
+- Evitar texto solo en mayúsculas para párrafos (dificulta lectura)
+- Longitud de línea recomendada: **60–80 caracteres**
+
+### 🖱️ Áreas de Toque / Clic (Touch Targets)
+- Botones, enlaces e íconos interactivos: mínimo **44×44px** (WCAG 2.5.5 / 2.5.8: 24×24px es el nuevo mínimo en 2.2)
+- Espacio entre elementos interactivos adyacentes para evitar clics accidentales
+
+### 🔍 Indicadores de Foco
+- Debe ser visualmente claro cuándo un elemento está enfocado (no solo outline por defecto del browser)
+- El indicador de foco debe tener contraste suficiente: **3:1** contra el fondo (WCAG 2.4.11)
+
+### 🖼️ Imágenes e Íconos
+- ¿Las imágenes informativas tienen alternativa textual visible o perceptible?
+- ¿Los íconos sin etiqueta son lo suficientemente claros en significado?
+- ¿El color de un ícono es el único indicador de su estado? (no cumple WCAG 1.4.1)
+
+### 🎯 No Usar Color Como Único Indicador
+- Los estados (error, éxito, advertencia) no deben comunicarse **solo** con color (WCAG 1.4.1)
+- Ej: un campo con borde rojo para error también necesita texto o ícono explicativo
+
+### 📋 Formularios
+- ¿Cada campo tiene una etiqueta visible? (no solo placeholder)
+- ¿Los mensajes de error son claros, específicos y visualmente distinguibles?
+- ¿El orden visual de los campos es lógico?
+
+### 🏗️ Jerarquía Visual y Estructura
+- ¿Hay una jerarquía clara de encabezados? (H1 → H2 → H3…)
+- ¿El orden de lectura visual es lógico (izquierda-derecha, arriba-abajo)?
+- ¿Hay suficiente contraste entre secciones/zonas del layout?
+
+### 📱 Zoom y Escalabilidad
+- ¿El contenido se ve bien al 200% de zoom? (WCAG 1.4.4)
+- ¿El texto no está embebido en imágenes (lo que impide zoom de texto)?
+
+### ✨ Movimiento y Animaciones
+- ¿Hay animaciones o movimientos automáticos que duren más de 5 segundos sin poder pausarlos? (WCAG 2.2.2)
+- ¿Hay destellos o parpadeos que puedan causar convulsiones? (WCAG 2.3.1)
+
+### 📖 Legibilidad del Contenido
+- ¿Los textos de botones y enlaces son descriptivos? ("Hacer clic aquí" ❌ / "Descargar informe" ✅)
+- ¿La densidad de información es manejable (no overwhelming)?
+
+---
+
+## Formato del Reporte
+
+Siempre usar esta estructura exacta:
+
+---
+
+## 🔍 Reporte de Accesibilidad — [Nombre de la pantalla/URL]
+**Estándar:** WCAG 2.2 Nivel AA | **Perspectiva:** Diseño/UX
+
+### Resumen Ejecutivo
+| Severidad | Cantidad |
+|-----------|----------|
+| ❌ Crítico | X |
+| ⚠️ Advertencia | X |
+| ✅ OK | X |
+
+**Puntuación general:** [Excelente / Bueno / Necesita trabajo / Crítico]
+
+---
+
+### ❌ Problemas Críticos
+*(Incumplen WCAG 2.2 AA — deben corregirse)*
+
+**[Número]. [Nombre del problema]**
+- **Criterio WCAG:** [ej. 1.4.3 Contraste mínimo]
+- **Descripción:** [Qué se observa y por qué es un problema]
+- **Ubicación:** [Dónde se encuentra en la pantalla]
+- **💡 Fix sugerido:** [Qué cambio concreto resolver el problema]
+
+---
+
+### ⚠️ Advertencias
+*(Pueden causar dificultades — se recomienda corregir)*
+
+**[Número]. [Nombre del problema]**
+- **Criterio WCAG:** [ej. 2.5.5 Tamaño del objetivo]
+- **Descripción:** [Qué se observa]
+- **Ubicación:** [Dónde]
+- **💡 Fix sugerido:** [Cómo mejorarlo]
+
+---
+
+### ✅ Lo que está bien
+*(Aspectos que cumplen con los estándares)*
+
+- ✅ [Aspecto positivo 1]
+- ✅ [Aspecto positivo 2]
+- ✅ [etc.]
+
+---
+
+### 📌 Prioridades de Acción
+1. **Inmediato (crítico):** [Los 2-3 cambios más urgentes]
+2. **Corto plazo:** [Advertencias a resolver en próximo sprint]
+3. **Mejora continua:** [Buenas prácticas adicionales]
+
+---
+
+## Criterios de Severidad
+
+| Severidad | Cuándo usarla |
+|-----------|---------------|
+| ❌ Crítico | Incumple un criterio WCAG 2.2 AA de forma clara |
+| ⚠️ Advertencia | Roza el límite o incumple una buena práctica recomendada |
+| ✅ OK | Cumple correctamente el criterio evaluado |
+
+---
+
+## Notas para el análisis
+
+- **Sé específico con las ubicaciones:** "botón azul superior derecha", "campo de email en el formulario", etc.
+- **No inventes datos de contraste** si no podés medirlo con precisión visual; en ese caso indicar "contraste aproximadamente bajo, verificar con herramienta"
+- **Si la imagen es de baja resolución**, indicarlo y hacer el mejor análisis posible con lo visible
+- **Si es mobile vs desktop**, indicar qué viewport se está analizando
+- **Si hay estados interactivos no visibles** (hover, focus, error), indicar qué estados no se pudieron evaluar y recomendar revisarlos
+- Siempre cerrar con un párrafo de aliento y próximos pasos concretos
